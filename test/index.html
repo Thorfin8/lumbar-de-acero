@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Te encaja Lumbar de Acero? · Victor Sanz Fisio</title>
+<meta name="description" content="Test de 2 minutos para saber si tu dolor lumbar encaja con Lumbar de Acero, el programa online de Victor Sanz Fisio.">
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Poppins;font-weight:400 500;font-display:swap;src:url("../fuentes/poppins-400.woff2") format('woff2')}
+@font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url("../fuentes/poppins-600.woff2") format('woff2')}
+@font-face{font-family:Poppins;font-weight:700;font-display:swap;src:url("../fuentes/poppins-700.woff2") format('woff2')}
+@font-face{font-family:Poppins;font-weight:800;font-display:swap;src:url("../fuentes/poppins-800.woff2") format('woff2')}
+:root{--navy:#0E2652;--blue:#3A7AC4;--sky:#EAF1FA;--bg:#F6F9FD;--card:#fff;--fg:#0E2652;--mut:#5B6676;--line:#D6E1EF;--ok:#2E9E5B;--warn:#E0A21B;--red:#D2483C}
+@media (prefers-color-scheme:dark){:root{--bg:#07090D;--card:#10151D;--fg:#F2F5F9;--mut:#9AA6B5;--line:#223047;--sky:#0E2652}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Poppins,system-ui,sans-serif;background:var(--bg);color:var(--fg);min-height:100vh;line-height:1.5}
+.wrap{max-width:560px;margin:0 auto;padding:22px 16px 40px}
+.marca{font-size:11px;letter-spacing:.2em;font-weight:600;color:var(--blue)}
+h1{font-size:28px;font-weight:800;line-height:1.15;margin:8px 0 10px}
+h1 em{font-style:normal;color:var(--blue)}
+p.lead{color:var(--mut);font-size:15px}
+.barra{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin:18px 0 6px}
+.barra i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--navy));width:0;transition:width .3s}
+.paso{font-size:12px;color:var(--mut)}
+.q{margin-top:14px}
+.q h2{font-size:19px;font-weight:700;line-height:1.3;margin-bottom:4px}
+.q .ayuda{font-size:13px;color:var(--mut);margin-bottom:12px}
+.ops{display:flex;flex-direction:column;gap:9px}
+.op{display:flex;gap:12px;align-items:center;text-align:left;font:inherit;font-size:15px;color:var(--fg);background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;cursor:pointer;transition:border-color .15s,transform .1s}
+.op:hover{border-color:var(--blue)}.op:active{transform:scale(.99)}
+.op.sel{border-color:var(--blue);background:var(--sky)}
+.op .ic{font-size:20px;width:26px;text-align:center;flex:none}
+input[type=text]{width:100%;font:inherit;font-size:16px;color:var(--fg);background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;outline:none}
+input[type=text]:focus{border-color:var(--blue)}
+.nav{display:flex;gap:10px;margin-top:18px}
+.btn{font:inherit;font-size:15px;font-weight:600;border:0;border-radius:14px;padding:13px 18px;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--blue),var(--navy));flex:1;text-align:center;text-decoration:none;display:block}
+.btn.g{background:transparent;color:var(--mut);border:1.5px solid var(--line);flex:0 0 auto}
+.btn[disabled]{opacity:.4;cursor:default}
+.res{margin-top:16px;display:flex;flex-direction:column;gap:14px}
+.sello{display:inline-block;align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border-radius:99px;padding:4px 12px;color:#fff}
+.caja{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.caja h3{font-size:15px;margin-bottom:6px}
+.caja ul{padding-left:18px;color:var(--mut);font-size:14px}.caja li{margin:3px 0}
+.pie{margin-top:26px;font-size:11.5px;color:var(--mut);text-align:center}
+.oculto{display:none}
+</style></head><body>
+<div class="wrap">
+  <div class="marca">VICTOR SANZ FISIO · LUMBAR DE ACERO</div>
+  <div id="intro">
+    <h1>¿Te encaja <em>Lumbar de Acero</em>?</h1>
+    <p class="lead">9 preguntas, 2 minutos. Al final te digo con sinceridad si lo que hago puede ayudarte con tu dolor lumbar, y qué te recomiendo si no.</p>
+    <div class="nav"><button class="btn" id="empezar">Empezar</button></div>
+    <p class="pie">No se guarda nada en ninguna web. Lo que respondas se queda en tu móvil. <a href="../legal.html" style="color:inherit">Información legal</a></p>
+  </div>
+  <div id="test" class="oculto">
+    <div class="barra"><i id="prog"></i></div><div class="paso" id="paso"></div>
+    <div class="q" id="q"></div>
+    <div class="nav"><button class="btn g" id="atras">←</button><button class="btn" id="sig" disabled>Siguiente</button></div>
+  </div>
+  <div id="resultado" class="oculto"></div>
+</div>
+<script>
+const INSTAGRAM = 'victorsanzfisio';
+const WHATSAPP = '34695318331';
+const YOUTUBE_VIDEO1 = 'https://www.youtube.com/@victorsanzfisio';
+const P = [
+  {k:'nombre', t:'¿Cómo te llamas?', a:'Solo el nombre, para poder hablarte de tú a tú.', tipo:'texto'},
+  {k:'tiempo', t:'¿Cuánto tiempo llevas con dolor en la zona lumbar?', ops:[
+    ['🌱','Menos de 6 semanas',0,'agudo'],['📅','Entre 6 semanas y 3 meses',2],['🗓️','Entre 3 meses y un año',3],['⏳','Más de un año',3]]},
+  {k:'probado', t:'¿Qué has probado ya?', a:'Marca todo lo que hayas hecho.', multi:true, ops:[
+    ['🛌','Reposo'],['💊','Pastillas'],['👐','Fisio o masajes'],['💉','Infiltraciones'],['📱','Ejercicios por tu cuenta (internet, gimnasio)'],['🙅','Nada todavía']]},
+  {k:'limita', t:'¿Cuánto te limita en tu día a día?', ops:[
+    ['🙂','Poco: molesta pero hago casi todo',1],['😕','Bastante: hay cosas que evito',3],['😣','Mucho: condiciona mi trabajo o mi vida',3]]},
+  {k:'meta', t:'¿Qué es lo que más te gustaría recuperar?', ops:[
+    ['🏋️','Agacharme y coger peso sin miedo'],['🏃','Volver al deporte'],['🚶','Caminar, viajar o estar de pie sin dolor'],['💼','Trabajar sin estar pendiente de la espalda'],['😴','Dormir y levantarme sin dolor']]},
+  {k:'mover', t:'¿Cómo te llevas con moverte y hacer ejercicio?', ops:[
+    ['😬','Me da miedo, pero quiero perderlo',3],['🤷','Lo hago, pero no noto que mejore',3],['🛋️','Prefiero que me lo traten sin tener que hacer yo nada',0,'pasivo']]},
+  {k:'dedicar', t:'¿Cuánto tiempo podrías dedicarle?', ops:[
+    ['⏱️','Menos de 10 minutos al día',1],['🗓️','20-30 minutos, 3 o 4 días a la semana',3],['💪','Lo que haga falta',3]]},
+  {k:'online', t:'¿Qué te parece hacerlo online, por videollamada y WhatsApp?', ops:[
+    ['👍','Perfecto, me viene mejor',3],['🤔','Me da dudas, pero lo probaría',2],['🚫','Solo me plantearía algo presencial',0,'presencial']]},
+  {k:'cuando', t:'¿Cuándo te gustaría empezar?', ops:[
+    ['🚀','Ya, estoy cansado de esto',3],['📆','En las próximas semanas',2],['👀','De momento solo me informo',0]]},
+];
+const R = {}; let i = 0;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function pinta(){
+  const p = P[i];
+  $('prog').style.width = (100 * i / P.length) + '%'; $('paso').textContent = `Pregunta ${i + 1} de ${P.length}`;
+  $('atras').style.visibility = i ? 'visible' : 'hidden';
+  $('sig').textContent = i === P.length - 1 ? 'Ver mi resultado' : 'Siguiente';
+  if (p.tipo === 'texto') {
+    $('q').innerHTML = `<h2>${p.t}</h2><div class="ayuda">${p.a}</div><input type="text" id="txt" maxlength="30" autocomplete="given-name" value="${esc(R[p.k] || '')}">`;
+    const t = $('txt'); t.oninput = () => { R[p.k] = t.value.trim(); $('sig').disabled = !R[p.k]; }; t.oninput(); setTimeout(() => t.focus(), 50);
+    t.onkeydown = e => { if (e.key === 'Enter' && R[p.k]) $('sig').click(); };
+    return;
+  }
+  const sel = p.k in R ? R[p.k] : (p.multi ? [] : null);
+  $('q').innerHTML = `<h2>${p.t}</h2>${p.a ? `<div class="ayuda">${p.a}</div>` : ''}<div class="ops">${p.ops.map((o, j) => `<button class="op ${(p.multi ? sel.includes(j) : sel === j) ? 'sel' : ''}" data-j="${j}"><span class="ic">${o[0]}</span><span>${o[1]}</span></button>`).join('')}</div>`;
+  $('sig').disabled = p.multi ? !sel.length : sel === null;
+}
+$('q').onclick = e => {
+  const b = e.target.closest('[data-j]'); if (!b) return;
+  const p = P[i], j = +b.dataset.j;
+  if (p.multi) { let s = R[p.k] || []; const nada = p.ops.length - 1; s = s.includes(j) ? s.filter(x => x !== j) : (j === nada ? [j] : [...s.filter(x => x !== nada), j]); R[p.k] = s; pinta(); }
+  else { R[p.k] = j; pinta(); const yo = i; setTimeout(() => { if (i === yo) $('sig').click(); }, 220); }
+};
+$('sig').onclick = () => { if ($('sig').disabled) return; if (i < P.length - 1) { i++; pinta(); } else resultado(); };
+$('atras').onclick = () => { if (i) { i--; pinta(); } };
+$('empezar').onclick = () => { $('intro').classList.add('oculto'); $('test').classList.remove('oculto'); pinta(); };
+
+function op(k){ const p = P.find(x => x.k === k); return p.ops[R[k]]; }
+function resultado(){
+  $('test').classList.add('oculto'); const out = $('resultado'); out.classList.remove('oculto'); scrollTo(0, 0);
+  const nombre = R.nombre;
+  const probados = (R.probado || []).filter(j => j !== P[2].ops.length - 1).length;
+  let pts = ['tiempo','limita','mover','dedicar','online','cuando'].reduce((s, k) => s + (op(k)[2] || 0), 0) + (probados >= 2 ? 3 : probados ? 1 : 0);
+  const max = 21;
+  const frenos = ['tiempo','mover','online'].map(k => op(k)[3]).filter(Boolean);
+  let temp = pts >= 16 && !frenos.length ? 'c' : pts >= 11 && !frenos.includes('pasivo') && !frenos.includes('presencial') ? 't' : 'f';
+  if (frenos.includes('agudo') && temp === 'c') temp = 't';
+  const meta = op('meta')[1].toLowerCase(), tiempo = op('tiempo')[1].toLowerCase(), limita = op('limita')[1].split(':')[0].toLowerCase();
+  const resumen = `llevo ${tiempo} con dolor, me limita ${limita} y lo que más quiero es ${meta}`;
+  const codigo = `[T${temp}${pts}]`;
+  const pantalla = frenos.includes('pasivo') || frenos.includes('presencial') ? 'f' : temp === 'c' ? 'c' : 't';
+  const msg = (cuando) => `Hola Victor, soy ${nombre}. He hecho el test «¿Te encaja Lumbar de Acero?»: ${resumen}. Me gustaría agendar la videollamada gratuita${cuando ? `, mejor por la ${cuando}` : ''}. ${codigo}`;
+  const wa = cuando => `<a class="btn" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg(cuando))}" target="_blank" rel="noopener">Por la ${cuando}</a>`;
+  const cta = () => `<div class="caja" style="border:2px solid var(--blue)"><h3 style="font-size:18px">Agenda tu videollamada gratuita</h3><p class="lead" style="font-size:14px;margin-bottom:12px">Me cuentas tu caso, te digo con sinceridad si puedo ayudarte y resolvemos tus dudas. Sin compromiso.${WHATSAPP ? ' ¿Cuándo te viene mejor? Se abre WhatsApp con el mensaje ya escrito: solo tienes que enviarlo.' : ''}</p>
+      ${WHATSAPP ? `<div style="display:flex;gap:8px;margin-bottom:8px">${wa('mañana')}${wa('tarde')}</div>` : ''}
+      <button class="btn${WHATSAPP ? ' g' : ''}" id="ig" style="width:100%">Prefiero escribirte por Instagram</button><p class="paso" id="igok" style="margin-top:6px"></p></div>`;
+  const agudo = frenos.includes('agudo') ? `<div class="caja"><h3>Llevas poco tiempo</h3><p class="lead" style="font-size:14px">Con menos de 6 semanas, lo más habitual es que el dolor vaya a menos en las próximas semanas. Lo que más ayuda: seguir moviéndote dentro de lo que toleras y no quedarte en la cama. Si quieres, lo vemos juntos en la llamada.</p></div>` : '';
+  const textos = {
+    c: [`var(--ok)`, 'Encajas', `${esc(nombre)}, lo que me cuentas encaja con Lumbar de Acero.`,
+        `<div class="caja"><h3>Por qué</h3><ul><li>${probados ? 'Llevas tiempo con dolor y ya has probado cosas que alivian, pero no te sacan.' : 'Llevas tiempo con dolor y no se está yendo solo.'}</li><li>Estás dispuesto a moverte, que es lo que de verdad cambia las cosas.</li><li>Lo que quieres (${esc(meta)}) es justo el tipo de objetivo con el que trabajo.</li></ul></div>` + cta()],
+    t: [`var(--warn)`, 'Puede encajar', `${esc(nombre)}, puede que encaje, pero quiero ver tu caso antes de decirte que sí.`,
+        agudo + cta()],
+    f: [`var(--mut)`, 'Ahora no', `${esc(nombre)}, te soy sincero: ahora mismo no creo que sea para ti.`,
+        `<div class="caja"><h3>Por qué te lo digo</h3><ul>${frenos.includes('pasivo') ? '<li>Lo que hago funciona porque la persona se mueve y aprende a manejar su espalda. Si buscas que alguien te lo arregle sin hacer tú nada, no es lo mío.</li>' : ''}${frenos.includes('presencial') ? '<li>Todo es online. Si solo te planteas algo presencial, no te lo puedo ofrecer.</li>' : ''}</ul></div>
+        <div class="caja"><h3>Lo que sí te recomiendo</h3><p class="lead" style="font-size:14px">En mi canal de YouTube explico gratis cómo funciona el dolor lumbar y qué puedes hacer tú. Si algún día cambia tu situación, aquí estaré.</p><div style="height:10px"></div><a class="btn" href="${YOUTUBE_VIDEO1}" target="_blank" rel="noopener">Ir al canal</a></div>`],
+  }[pantalla];
+  out.innerHTML = `<div class="res"><span class="sello" style="background:${textos[0]}">${textos[1]}</span><h1>${textos[2]}</h1>${textos[3]}<p class="pie">Este test orienta, no diagnostica. Victor Sanz Fisio · fisioterapeuta.<br><a href="../legal.html" style="color:inherit">Información legal y privacidad</a></p></div>`;
+  const ig = $('ig');
+  if (ig) ig.onclick = async () => { try { await navigator.clipboard.writeText(msg()); $('igok').textContent = 'Mensaje copiado: pégalo en el chat y envíalo.'; } catch (_) { $('igok').textContent = msg(); } window.open('https://ig.me/m/' + INSTAGRAM, '_blank'); };
+}
+</script>
+</body></html>
